@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คิวงาน วพร. - เดือนสิงหาคม</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2193b0, #6dd5ed);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20"><defs><pattern id="grain" width="100" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="30" cy="5" r="0.5" fill="rgba(255,255,255,0.1)"/><circle cx="50" cy="15" r="1.5" fill="rgba(255,255,255,0.05)"/><circle cx="70" cy="8" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="90" cy="12" r="0.8" fill="rgba(255,255,255,0.08)"/></pattern></defs><rect width="100" height="20" fill="url(%23grain)"/></svg>') repeat;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .task-item {
+            background: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid #ddd;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .task-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .task-item.completed {
+            border-left-color: #4caf50;
+            background: linear-gradient(135deg, #f8fff8 0%, #f0fff0 100%);
+        }
+        
+        .task-item.in-progress {
+            border-left-color: #ff9800;
+            background: linear-gradient(135deg, #fffaf0 0%, #fff8e1 100%);
+        }
+        
+        .task-item.pending {
+            border-left-color: #2196f3;
+            background: linear-gradient(135deg, #f8fffe 0%, #e3f2fd 100%);
+        }
+        
+        .task-item.waiting {
+            border-left-color: #9c27b0;
+            background: linear-gradient(135deg, #fdf8ff 0%, #f3e5f5 100%);
+        }
+        
+        .task-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .task-number {
+            background: #667eea;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .task-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+            flex-grow: 1;
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-completed {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .status-in-progress {
+            background: #ff9800;
+            color: white;
+        }
+        
+        .status-pending {
+            background: #2196f3;
+            color: white;
+        }
+        
+        .status-waiting {
+            background: #9c27b0;
+            color: white;
+        }
+        
+        .task-description {
+            margin-left: 45px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .task-details {
+            margin-left: 45px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin-left: 45px;
+            margin-top: 15px;
+        }
+        
+        .checkbox {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .checkbox:checked {
+            background: #4caf50;
+            border-color: #4caf50;
+        }
+        
+        .checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-weight: bold;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 14px;
+        }
+        
+        .checkbox-label {
+            font-size: 0.9rem;
+            color: #666;
+            cursor: pointer;
+        }
+        
+        .summary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .summary h3 {
+            margin-bottom: 15px;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px 15px;
+            border-radius: 8px;
+            min-width: 120px;
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 15px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .task-item {
+                padding: 15px;
+            }
+            
+            .stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 คิวงาน วพร.</h1>
+            <p>เดือนสิงหาคม 2567</p>
+        </div>
+        
+        <div class="content">
+            <div class="task-item pending">
+                <div class="task-header">
+                    <div class="task-number">1</div>
+                    <div class="task-title">สรุปผลการดำเนินงานโครงการ LORD OBEC</div>
+                    <div class="status-badge status-pending">รอดำเนินการ</div>
+                </div>
+                <div class="task-description">
+                    แนบรายงานผลวิจัย 4 เรื่อง และ บทความวิชาการ 2 บทความ/เรื่อง
+                </div>
+                <div class="task-details">
+                    📱 เสนอให้ท่านรองอ่านในกลุ่มไลน์แล้ว แต่ยังไม่ได้ลงระบบ
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="task1">
+                    <label for="task1" class="checkbox-label">ลงระบบเรียบร้อยแล้ว</label>
+                </div>
+            </div>
+
+            <div class="task-item pending">
+                <div class="task-header">
+                    <div class="task-number">2</div>
+                    <div class="task-title">ขออนุญาตไปจีน - ดรีม ปอนด์</div>
+                    <div class="status-badge status-pending">รอดำเนินการ</div>
+                </div>
+                <div class="task-description">
+                    📅 วันที่ 4-17 กันยายน 2567
+                </div>
+                <div class="task-details">
+                    📱 เสนอให้ท่านรองอ่านในกลุ่มไลน์แล้ว แต่ยังไม่ได้ลงระบบ
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="task2">
+                    <label for="task2" class="checkbox-label">ลงระบบเรียบร้อยแล้ว</label>
+                </div>
+            </div>
+
+            <div class="task-item waiting">
+                <div class="task-header">
+                    <div class="task-number">3</div>
+                    <div class="task-title">ขออนุญาตไปจีน - พี่ปูน หนานจิง</div>
+                    <div class="status-badge status-waiting">รออนุมัติ</div>
+                </div>
+                <div class="task-description">
+                    📅 วันที่ 14-17 กันยายน 2567
+                </div>
+                <div class="task-details">
+                    ✅ ลงในระบบแล้ว | 👀 พี่เหว่าขออ่านก่อนอนุมัติ
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="task3">
+                    <label for="task3" class="checkbox-label">ได้รับอนุมัติแล้ว</label>
+                </div>
+            </div>
+
+            <div class="task-item waiting">
+                <div class="task-header">
+                    <div class="task-number">4</div>
+                    <div class="task-title">เรื่อง EDSY</div>
+                    <div class="status-badge status-waiting">รอมอบหมาย</div>
+                </div>
+                <div class="task-description">
+                    เสนอลงรับแล้ว รอ ผ.อ มอบ
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="task4">
+                    <label for="task4" class="checkbox-label">ได้รับมอบหมายแล้ว</label>
+                </div>
+            </div>
+
+            <div class="task-item waiting">
+                <div class="task-header">
+                    <div class="task-number">5</div>
+                    <div class="task-title">เรื่อง MOU มหิดล</div>
+                    <div class="status-badge status-waiting">รอประชุม</div>
+                </div>
+                <div class="task-description">
+                    📋 ดึงกลับมา รอประชุมวันที่ 8
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="task5">
+                    <label for="task5" class="checkbox-label">ประชุมเสร็จสิ้นแล้ว</label>
+                </div>
+            </div>
+
+            <div class="task-item in-progress">
+                <div class="task-header">
+                    <div class="task-number">6</div>
+                    <div class="task-title">ขอความอนุเคราะห์ฐาปณัฐไปเป็นวิทยากร สพม.สุพรรณ</div>
+                    <div class="status-badge status-in-progress">ใกล้เสร็จ</div>
+                </div>
+                <div class="task-description">
+                    ✅ ลงระบบแล้ว | ✅ รองเหว่าอนุมัติแล้ว | ⏳ เหลือหน้าห้อง
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="task6">
+                    <label for="task6" class="checkbox-label">ดำเนินการหน้าห้องเรียบร้อย</label>
+                </div>
+            </div>
+
+            <div class="summary">
+                <h3>📊 สรุปภาพรวม</h3>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-number" id="total-tasks">6</span>
+                        <span class="stat-label">งานทั้งหมด</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="completed-tasks">0</span>
+                        <span class="stat-label">เสร็จแล้ว</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="pending-tasks">6</span>
+                        <span class="stat-label">คงเหลือ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // อัปเดตสถิติเมื่อมีการเปลี่ยนแปลง
+        function updateStats() {
+            const totalTasks = document.querySelectorAll('.checkbox').length;
+            const completedTasks = document.querySelectorAll('.checkbox:checked').length;
+            const pendingTasks = totalTasks - completedTasks;
+            
+            document.getElementById('total-tasks').textContent = totalTasks;
+            document.getElementById('completed-tasks').textContent = completedTasks;
+            document.getElementById('pending-tasks').textContent = pendingTasks;
+        }
+
+        // เพิ่ม event listener สำหรับ checkbox
+        document.querySelectorAll('.checkbox').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                updateStats();
+                
+                // เปลี่ยนสีของ task item เมื่อทำเครื่องหมายเสร็จ
+                const taskItem = this.closest('.task-item');
+                const statusBadge = taskItem.querySelector('.status-badge');
+                
+                if (this.checked) {
+                    taskItem.classList.remove('pending', 'in-progress', 'waiting');
+                    taskItem.classList.add('completed');
+                    statusBadge.className = 'status-badge status-completed';
+                    statusBadge.textContent = 'เสร็จแล้ว';
+                } else {
+                    taskItem.classList.remove('completed');
+                    // คืนสถานะเดิม (อาจต้องปรับตามความเหมาะสม)
+                    if (taskItem.querySelector('.task-number').textContent === '3' || 
+                        taskItem.querySelector('.task-number').textContent === '4' || 
+                        taskItem.querySelector('.task-number').textContent === '5') {
+                        taskItem.classList.add('waiting');
+                        statusBadge.className = 'status-badge status-waiting';
+                        if (taskItem.querySelector('.task-number').textContent === '3') statusBadge.textContent = 'รออนุมัติ';
+                        if (taskItem.querySelector('.task-number').textContent === '4') statusBadge.textContent = 'รอมอบหมาย';
+                        if (taskItem.querySelector('.task-number').textContent === '5') statusBadge.textContent = 'รอประชุม';
+                    } else if (taskItem.querySelector('.task-number').textContent === '6') {
+                        taskItem.classList.add('in-progress');
+                        statusBadge.className = 'status-badge status-in-progress';
+                        statusBadge.textContent = 'ใกล้เสร็จ';
+                    } else {
+                        taskItem.classList.add('pending');
+                        statusBadge.className = 'status-badge status-pending';
+                        statusBadge.textContent = 'รอดำเนินการ';
+                    }
+                }
+            });
+        });
+
+        // เรียกใช้ครั้งแรกเมื่อโหลดหน้า
+        updateStats();
+    </script>
+</body>
+</html>
